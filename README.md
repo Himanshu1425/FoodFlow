@@ -74,6 +74,25 @@ sequenceDiagram
     S-->>C: Payment confirmed
 ```
 
+## API Reference
+
+Base path: `/api`. Routes marked **Yes** need an `Authorization` token (JWT) from login.
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| `POST` | `/auth/register` | No | Create a new account |
+| `POST` | `/auth/login` | No | Log in and receive a JWT |
+| `GET` | `/auth/user` | Yes | Get the logged-in user's profile |
+| `GET` | `/restaurants` | No | List all restaurants |
+| `GET` | `/restaurants/:id` | No | Get a restaurant with its menu |
+| `POST` | `/restaurants` | Yes | Add a restaurant |
+| `GET` | `/orders` | Yes | List the user's orders |
+| `POST` | `/orders` | Yes | Place an order and create the Razorpay order |
+| `POST` | `/orders/verify` | Yes | Verify the Razorpay payment signature |
+| `PUT` | `/orders/:id/status` | Yes | Update an order's status |
+| `POST` | `/reviews` | Yes | Submit a rating and review |
+| `GET` | `/reviews/:restaurantId` | No | Get reviews for a restaurant |
+
 ## Project Structure
 
 ```
